@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.toyohide.firstcordova" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+
+<!-- アプリ名です。端末上で表示される名前の元になります。 -->
+<name>MyFirstCordova</name>
+
+<!-- アプリ説明です。今回はサンプルのままでも問題ありません。 -->
+<description>Sample Apache Cordova App</description>
+
+<!-- 作者情報です。動作にはほぼ関係ありません。 -->
+<author email="dev@cordova.apache.org" href="https://cordova.apache.org">
+Apache Cordova Team
+</author>
+
+<!-- 最初に読み込むHTMLファイルです。
+Cordovaアプリ起動時に www/index.html が表示されます。 -->
+<content src="index.html" />
+
+<!-- 外部通信を許可する基本設定です。
+今回は学習用サンプルなので広く許可しています。
+本番では必要なドメインだけに絞る方が安全です。 -->
+<access origin="*" />
+
+<!-- 外部アプリやブラウザへ遷移できるURLの許可設定です。 -->
+<allow-intent href="http://*/*" />
+<allow-intent href="https://*/*" />
+
+<!-- WebView内での画面遷移や外部読み込みの許可設定です。
+今回は通信確認を優先して広めに許可しています。 -->
+<allow-navigation href="*" />
+<allow-navigation href="http://*/*" />
+<allow-navigation href="https://*/*" />
+
+<!-- Androidの file:// 周りの制約を少し緩める設定です。
+Cordova の学習中や、ローカルファイル＋外部通信の組み合わせで
+ハマることがあるため入れています。 -->
+<preference name="AndroidInsecureFileModeEnabled" value="true" />
+
+<platform name="android">
+
+<!-- ここが今回かなり重要です。
+生成される AndroidManifest.xml の application タグに対して、
+Android 用の属性を差し込んでいます。 -->
+<edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+
+<!-- android:usesCleartextTraffic="true"
+→ HTTP(非HTTPS)通信を許可する設定です。
+今回のAPIは http://toyohide.work/... なので重要です。
+
+android:networkSecurityConfig="@xml/network_security_config"
+→ 追加のネットワークセキュリティ設定ファイルを参照します。
+下の resource-file で配置する XML を Android に認識させています。 -->
+<application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config" />
+</edit-config>
+
+<!-- これは、Cordovaプロジェクト内に置いた
+resources/android/xml/network_security_config.xml を、
+
+生成された Android プロジェクト側の
+app/src/main/res/xml/network_security_config.xml
+
+にコピーする設定です。
+
+これがあることで、上の
+android:networkSecurityConfig="@xml/network_security_config"
+が実際に有効になります。 -->
+<resource-file src="resources/android/xml/network_security_config.xml" target="app/src/main/res/xml/network_security_config.xml" />
+</platform>
+</widget>
